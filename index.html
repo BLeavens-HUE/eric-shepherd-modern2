@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eric Shepherd Jr. Racing — Car X | Dirt Track Modified</title>
+  <meta name="description" content="Eric Shepherd Jr. — 4th generation dirt track Modified racer from Owensville, OH. Car X. 37 feature wins and counting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080808;
+      --white: #ffffff;
+      --blue: #1E90FF;
+      --gray: #999;
+      --dark-card: #111;
+      --font: 'Barlow Condensed', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: linear-gradient(180deg, rgba(8,8,8,.85) 0%, transparent 100%);
+      transition: background .3s;
+    }
+    nav.scrolled { background: rgba(8,8,8,.95); backdrop-filter: blur(10px); }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .logo span { color: var(--blue); }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('public/images/action-night-ryan-roberts.jpg') center center / cover no-repeat;
+      background-attachment: fixed;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8,8,8,.7) 0%, rgba(8,8,8,.15) 30%, rgba(8,8,8,.15) 60%, rgba(8,8,8,.85) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-top {
+      padding-top: 100px;
+      text-align: center;
+    }
+
+    .driver-name {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 4px 30px rgba(0,0,0,.6);
+    }
+
+    .hero-rule {
+      width: 40%;
+      max-width: 400px;
+      height: 2px;
+      background: var(--blue);
+      border: none;
+      margin: 24px auto 0;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-bottom: 50px;
+      width: 100%;
+    }
+
+    .tagline {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .hero-stat .label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.6);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .section-rule {
+      width: 60px;
+      height: 3px;
+      background: var(--blue);
+      border: none;
+      margin-bottom: 50px;
+    }
+
+    /* ── FADE-IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease-out, transform .7s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+    .about-text p:first-child::first-line {
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.3) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* ── STATS ── */
+    #stats { padding-bottom: 60px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .stat-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 6px;
+      padding: 40px 24px;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+    }
+    .stat-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+    }
+    .stat-card .big {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .stat-card .desc {
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ── SPONSORS ── */
+    #sponsors { text-align: center; }
+    .sponsors-subtitle {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gray);
+      margin-bottom: 50px;
+      font-weight: 500;
+    }
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .sponsor-box {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 6px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.2);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: border-color .3s;
+    }
+    .sponsor-box:hover { border-color: rgba(255,255,255,.15); }
+
+    /* ── CONTACT ── */
+    #contact { max-width: 600px; }
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 4px;
+      padding: 16px 20px;
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+    }
+    .contact-form textarea { resize: vertical; min-height: 140px; }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: rgba(255,255,255,.3);
+      text-transform: uppercase;
+      font-size: .8rem;
+      letter-spacing: 1px;
+    }
+    .btn-send {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      padding: 16px 40px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background .3s, transform .2s;
+      align-self: flex-start;
+    }
+    .btn-send:hover { background: #1a7de6; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: .8rem;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+    .social-icons { display: flex; gap: 20px; }
+    .social-icons a {
+      color: var(--gray);
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+    }
+    .social-icons a:hover { color: var(--blue); }
+    .social-icons svg { width: 20px; height: 20px; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        width: 260px;
+        height: 100vh;
+        background: rgba(8,8,8,.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 80px 40px;
+        gap: 28px;
+        transform: translateX(100%);
+        transition: transform .35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 1rem; }
+
+      section { padding: 70px 24px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .gallery-grid { columns: 2; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .sponsor-grid { grid-template-columns: 1fr 1fr; }
+
+      .hero-stats { gap: 30px; }
+      .driver-name { white-space: normal; text-align: center; }
+    }
+
+    @media (max-width: 500px) {
+      .gallery-grid { columns: 1; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .sponsor-grid { grid-template-columns: 1fr; }
+      .driver-name { font-size: 2.6rem; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,.92);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 4px;
+      box-shadow: 0 20px 80px rgba(0,0,0,.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">CAR <span>X</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content hero-top">
+      <h1 class="driver-name">Eric Shepherd Jr.</h1>
+      <hr class="hero-rule">
+    </div>
+    <div class="hero-bottom">
+      <p class="tagline">Dirt Track Modified Racing &bull; Owensville, OH</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number">37</div>
+          <div class="label">Feature Wins</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">4th</div>
+          <div class="label">Generation</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">2019</div>
+          <div class="label">Since</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title fade-in">About</h2>
+    <hr class="section-rule fade-in">
+    <div class="about-grid">
+      <img src="public/images/eric-feature-winner.jpg" alt="Eric Shepherd Jr. — Feature Winner" class="about-img fade-in" loading="lazy">
+      <div class="about-text fade-in">
+        <p>Eric Shepherd Jr. is a 4th generation dirt modified racer carrying on the proud Shepherd family legacy at tracks across the Midwest. Behind the wheel of Car X, he brings a fearless driving style and deep-rooted passion that runs in the family blood.</p>
+        <p>Since launching his racing career in 2019, Eric has racked up an impressive 37 feature wins, quickly establishing himself as one of the most exciting young talents in dirt track modified racing. Based out of Owensville, Ohio, he competes regularly at legendary venues including Eldora Speedway.</p>
+        <p>Four generations of Shepherds have turned laps on dirt — and Eric is writing the next chapter with every checkered flag.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title fade-in">Gallery</h2>
+    <hr class="section-rule fade-in">
+    <div class="gallery-grid fade-in">
+      <a href="public/images/action-closeup-riehle.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/action-closeup-riehle.jpg" alt="Car X close-up action shot" loading="lazy">
+      </a>
+      <a href="public/images/door-to-door-racing.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/door-to-door-racing.jpg" alt="Door to door racing" loading="lazy">
+      </a>
+      <a href="public/images/victory-solo-trophy.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/victory-solo-trophy.jpg" alt="Eric with trophy" loading="lazy">
+      </a>
+      <a href="public/images/victory-crew.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/victory-crew.jpg" alt="Victory with the crew" loading="lazy">
+      </a>
+      <a href="public/images/victory-eric-dad.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/victory-eric-dad.jpg" alt="Eric and dad celebrating" loading="lazy">
+      </a>
+      <a href="public/images/victory-three-generations.jpg" class="gallery-item" data-lightbox>
+        <img src="public/images/victory-three-generations.jpg" alt="Three generations of Shepherd racing" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <h2 class="section-title fade-in">Career</h2>
+    <hr class="section-rule fade-in">
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="big">37</div>
+        <div class="desc">Feature Wins</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="big">4th</div>
+        <div class="desc">Generation Racer</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="big">2019</div>
+        <div class="desc">Racing Since</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="big">Eldora</div>
+        <div class="desc">Home Track</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors">
+    <h2 class="section-title fade-in">Sponsors</h2>
+    <hr class="section-rule fade-in" style="margin-left:auto;margin-right:auto;">
+    <p class="sponsors-subtitle fade-in">Proud Supporters of Shepherd Racing</p>
+    <div class="sponsor-grid fade-in">
+      <div class="sponsor-box">Sponsor</div>
+      <div class="sponsor-box">Sponsor</div>
+      <div class="sponsor-box">Sponsor</div>
+      <div class="sponsor-box">Sponsor</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title fade-in">Contact</h2>
+    <hr class="section-rule fade-in">
+    <form class="contact-form fade-in" onsubmit="event.preventDefault();">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Message" required></textarea>
+      <button type="submit" class="btn-send">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">&copy; 2026 Eric Shepherd Jr. Racing</div>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Full size photo">
+  </div>
+
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('[data-lightbox]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        lightboxImg.src = link.href;
+        lightboxImg.alt = link.querySelector('img').alt;
+        lightbox.classList.add('active');
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+    });
+
+    // Close lightbox with Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+        lightboxImg.src = '';
+      }
+    });
+  </script>
+</body>
+</html>
